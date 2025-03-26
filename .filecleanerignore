@@ -1,0 +1,7 @@
+# Add substrings here to skip matching paths
+.git
+node_modules
+dist
+__pycache__
+build
+.venv

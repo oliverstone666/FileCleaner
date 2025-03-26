@@ -1,0 +1,10 @@
+AGENTS.md
+.claude
+node_modules
+dist
+CLAUDE.md
+.DS_Store
+__pycache__
+*.pyc
+venv/
+*.log
