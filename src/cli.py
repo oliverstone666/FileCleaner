@@ -49,6 +49,7 @@ def main(argv=None) -> int:
     p.add_argument("--limit", type=int, default=20)
     p.add_argument("--json", dest="as_json", action="store_true", help="print JSON report")
     p.add_argument("--ignore", action="append", default=[], help="substring pattern to ignore; repeatable")
+    p.add_argument("--ignore-file", default=".filecleanerignore", help="path to ignore file")
     args = p.parse_args(argv)
 
     root = os.path.abspath(args.path)
@@ -56,7 +57,19 @@ def main(argv=None) -> int:
         print(f"Not a directory: {root}", file=sys.stderr)
         return 2
 
-    entries = scan_dir(root, ignore=args.ignore)
+    ignore = list(args.ignore)
+    igp = os.path.join(root, args.ignore_file) if not os.path.isabs(args.ignore_file) else args.ignore_file
+    try:
+        if os.path.exists(igp):
+            with open(igp, "r", encoding="utf-8") as fh:
+                for line in fh:
+                    s = line.strip()
+                    if s and not s.startswith('#'):
+                        ignore.append(s)
+    except OSError:
+        pass
+
+    entries = scan_dir(root, ignore=ignore)
     sel = largest(entries, args.limit) if args.mode == "largest" else oldest(entries, args.limit)
 
     if args.as_json:
@@ -69,4 +82,3 @@ def main(argv=None) -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
