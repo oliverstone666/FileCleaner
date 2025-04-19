@@ -75,8 +75,12 @@ def main(argv=None) -> int:
     if args.as_json:
         print(json.dumps([e.to_dict() for e in sel], indent=2))
     else:
-        for e in sel:
-            print(f"{e.size:>12}  {datetime.fromtimestamp(e.mtime).isoformat()}  {e.path}")
+        try:
+            from .report import format_table
+            print(format_table(sel))
+        except Exception:
+            for e in sel:
+                print(f"{e.size:>12}  {datetime.fromtimestamp(e.mtime).isoformat()}  {e.path}")
     return 0
 
 
