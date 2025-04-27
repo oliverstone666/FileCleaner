@@ -1,0 +1,9 @@
+[project]
+name = "filecleaner"
+version = "0.0.1"
+description = "List big/old files for cleanup"
+requires-python = ">=3.8"
+
+[project.scripts]
+filecleaner = "src.cli:main"
+
