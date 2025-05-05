@@ -9,3 +9,7 @@ Planned bits (incremental, evenings/weekends):
 - Optional interactive confirm (later)
 
 No build/run requirements here; this is a hobby repo with incremental commits.
+
+Quick usage
+- `python3 -m src.cli . --mode largest --limit 15`
+- `python3 -m src.cli . --mode oldest --json`
